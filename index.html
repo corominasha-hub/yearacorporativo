@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeara Vidal - Firma de Abogados Corporativos</title>
+    
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="images/favicon.png" type="image/png">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- JSON-LD Local Business Schema (SEO Recommendation #20) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LegalService",
+      "name": "Yeara Vidal - Abogados Corporativos",
+      "image": "https://yearacorporativo.com/wp-content/themes/yearavidal/images/jupiter-logo.png",
+      "@id": "https://yearacorporativo.com",
+      "url": "https://yearacorporativo.com",
+      "telephone": "+18095406229",
+      "faxNumber": "+18095406130",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Lope de Vega, esq. Rafael Augusto Sánchez, No. 33, suite 301",
+        "addressLocality": "Santo Domingo",
+        "addressCountry": "DO"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "18.4787",
+        "longitude": "-69.9329"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/yeara-vidal-abogados"
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <!-- Header Top Toolbar (Recommendations #4, #13, #14) -->
+        <div class="header-toolbar">
+            <div class="container toolbar-container">
+                <div class="toolbar-contact">
+                    <a href="tel:+18095406229" class="toolbar-contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span data-translate="phone_label">+1 (809) 540-6229</span>
+                    </a>
+                    <a href="mailto:contacto@yearacorporativo.com" class="toolbar-contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span>contacto@yearacorporativo.com</span>
+                    </a>
+                </div>
+                <div class="toolbar-actions">
+                    <div class="lang-switcher">
+                        <button class="lang-btn active" id="lang-es">ES</button>
+                        <span style="color: rgba(255,255,255,0.3)">|</span>
+                        <button class="lang-btn" id="lang-en">EN</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navbar -->
+        <div class="container nav-container">
+            <a href="#inicio" class="logo">
+                <div class="logo-symbol">YV</div>
+                <div class="logo-text">
+                    <h2>Yeara Vidal</h2>
+                    <span data-translate="logo_subtitle">Corporativo</span>
+                </div>
+            </a>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#inicio" class="nav-link active" data-translate="nav_home">Inicio</a></li>
+                <li><a href="#nosotros" class="nav-link" data-translate="nav_about">Nosotros</a></li>
+                <li><a href="#areas" class="nav-link" data-translate="nav_practice">Áreas de Práctica</a></li>
+                <li><a href="#equipo" class="nav-link" data-translate="nav_team">Equipo</a></li>
+                <li><a href="#contacto" class="nav-link" data-translate="nav_contact">Contacto</a></li>
+            </ul>
+
+            <button class="menu-toggle" id="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Slider Section (Recommendation #2) -->
+    <section class="hero-slider" id="inicio">
+        <div class="slider-wrapper" id="slider-wrapper">
+            <!-- Slide 1 -->
+            <div class="slide active" style="background-image: url('images/home3.jpg');">
+                <div class="container">
+                    <div class="slide-content">
+                        <h2 data-translate="slide1_title">Compromiso y Excelencia Legal</h2>
+                        <p data-translate="slide1_desc">Ofrecemos soluciones integrales y asesoría especializada para el éxito comercial de su empresa en la República Dominicana.</p>
+                        <a href="#contacto" class="btn btn-primary" data-translate="cta_consultation">Agendar Consulta</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="slide" style="background-image: url('images/home4.jpg');">
+                <div class="container">
+                    <div class="slide-content">
+                        <h2 data-translate="slide2_title">Líderes en Inversión Extranjera</h2>
+                        <p data-translate="slide2_desc">Guía estratégica y asesoramiento especializado para empresas internacionales que buscan establecerse y crecer localmente.</p>
+                        <a href="#nosotros" class="btn btn-primary" data-translate="slide2_cta">Conocer Más</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="slide" style="background-image: url('images/home2.jpg');">
+                <div class="container">
+                    <div class="slide-content">
+                        <h2 data-translate="slide3_title">Propiedad Intelectual</h2>
+                        <p data-translate="slide3_desc">Protección y gestión eficaz de sus marcas, patentes y derechos de autor a nivel corporativo nacional e internacional.</p>
+                        <a href="#areas" class="btn btn-primary" data-translate="slide3_cta">Áreas de Práctica</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Slider Navigation Indicators -->
+        <div class="slider-nav" id="slider-nav">
+            <button class="slider-dot active" data-slide="0"></button>
+            <button class="slider-dot" data-slide="1"></button>
+            <button class="slider-dot" data-slide="2"></button>
+        </div>
+    </section>
+
+    <!-- Nosotros Section -->
+    <section class="section-padding" id="nosotros">
+        <div class="container">
+            <div class="nosotros-grid">
+                <div class="nosotros-content">
+                    <h3 data-translate="about_title">Sobre Nuestra Firma</h3>
+                    <p data-translate="about_p1">En Yeara Vidal, nos especializamos en brindar asesoramiento legal de primer nivel para empresas locales e internacionales. Contamos con una sólida trayectoria en estructuraciones comerciales, inversiones extranjeras y protección regulatoria.</p>
+                    <p data-translate="about_p2">Entendemos que el mundo de los negocios exige respuestas rápidas, efectivas y con un profundo conocimiento de la legislación local. Nuestro compromiso es acompañarle en cada etapa del desarrollo corporativo de su negocio.</p>
+                    
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <div class="feature-text">
+                                <h4 data-translate="feat1_title">Seguridad Jurídica</h4>
+                                <p data-translate="feat1_desc">Mitigación absoluta de riesgos.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div class="feature-text">
+                                <h4 data-translate="feat2_title">Atención Ágil</h4>
+                                <p data-translate="feat2_desc">Respuestas rápidas y personalizadas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nosotros-image">
+                    <img src="images/yeara-vidal_061.jpg" alt="Asesores Legales">
+                    <div class="experience-badge">
+                        <h4>15+</h4>
+                        <p data-translate="exp_badge">Años de Trayectoria</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Areas de Practica Section (Updated with Premium Inline SVGs for recommendations) -->
+    <section class="section-padding" style="background-color: var(--bg-white);" id="areas">
+        <div class="container">
+            <h2 class="section-title text-center" data-translate="practice_title">Áreas de Práctica</h2>
+            <p class="section-subtitle text-center" data-translate="practice_subtitle">Ofrecemos un portafolio completo de servicios legales comerciales adaptados a las exigencias de los mercados globales.</p>
+            
+            <div class="areas-grid">
+                <!-- Card 1: Banca y Finanzas -->
+                <div class="area-card" data-area="finance">
+                    <div class="area-icon-container">
+                        <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="10" width="18" height="11" rx="2"></rect>
+                            <line x1="7" y1="14" x2="7" y2="17"></line>
+                            <line x1="12" y1="14" x2="12" y2="17"></line>
+                            <line x1="17" y1="14" x2="17" y2="17"></line>
+                            <path d="M2 10L12 3l10 7"></path>
+                        </svg>
+                    </div>
+                    <div class="area-info">
+                        <div>
+                            <h3 data-translate="area1_title">Banca y Finanzas</h3>
+                            <p data-translate="area1_desc">Asesoría integral en estructuración de créditos, financiamientos de proyectos corporativos, regulaciones bancarias nacionales e internacionales.</p>
+                        </div>
+                        <a href="javascript:void(0)" class="area-link">
+                            <span data-translate="more_info">Más Información</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Corporativo y Societario -->
+                <div class="area-card" data-area="corporate">
+                    <div class="area-icon-container">
+                        <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            <circle cx="12" cy="14" r="2"></circle>
+                        </svg>
+                    </div>
+                    <div class="area-info">
+                        <div>
+                            <h3 data-translate="area2_title">Corporativo y Societario</h3>
+                            <p data-translate="area2_desc">Constitución de sociedades comerciales, fusiones y adquisiciones, acuerdos de accionistas, y secretaría corporativa permanente.</p>
+                        </div>
+                        <a href="javascript:void(0)" class="area-link">
+                            <span data-translate="more_info">Más Información</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Derecho Tributario -->
+                <div class="area-card" data-area="tax">
+                    <div class="area-icon-container">
+                        <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="19"></line>
+                            <circle cx="9" cy="14" r="1.5"></circle>
+                            <circle cx="15" cy="18" r="1.5"></circle>
+                        </svg>
+                    </div>
+                    <div class="area-info">
+                        <div>
+                            <h3 data-translate="area3_title">Derecho Tributario</h3>
+                            <p data-translate="area3_desc">Planificación fiscal estratégica, defensa del contribuyente ante la administración tributaria e impuestos nacionales.</p>
+                        </div>
+                        <a href="javascript:void(0)" class="area-link">
+                            <span data-translate="more_info">Más Información</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Inmobiliaria y Turismo -->
+                <div class="area-card" data-area="realestate">
+                    <div class="area-icon-container">
+                        <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18"></path>
+                            <path d="M5 21V7l8-4v18"></path>
+                            <path d="M19 21V11l-6-3v13"></path>
+                            <line x1="9" y1="9" x2="9" y2="9.01"></line>
+                            <line x1="9" y1="13" x2="9" y2="13.01"></line>
+                            <line x1="9" y1="17" x2="9" y2="17.01"></line>
+                        </svg>
+                    </div>
+                    <div class="area-info">
+                        <div>
+                            <h3 data-translate="area4_title">Inmobiliaria y Turismo</h3>
+                            <p data-translate="area4_desc">Asesoramiento integral en compraventas, estructuración de fideicomisos inmobiliarios, y licencias para proyectos turísticos.</p>
+                        </div>
+                        <a href="javascript:void(0)" class="area-link">
+                            <span data-translate="more_info">Más Información</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 5: Litigios y Conflictos -->
+                <div class="area-card" data-area="litigation">
+                    <div class="area-icon-container">
+                        <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="2" x2="12" y2="22"></line>
+                            <line x1="5" y1="7" x2="19" y2="7"></line>
+                            <path d="M5 7L2 14h6L5 7z"></path>
+                            <path d="M19 7l-3 7h6l-3-7z"></path>
+                            <path d="M4 22h16"></path>
+                        </svg>
+                    </div>
+                    <div class="area-info">
+                        <div>
+                            <h3 data-translate="area5_title">Litigios y Conflictos</h3>
+                            <p data-translate="area5_desc">Representación en tribunales civiles y comerciales, resolución de disputas de socios, y arbitraje comercial alternativo.</p>
+                        </div>
+                        <a href="javascript:void(0)" class="area-link">
+                            <span data-translate="more_info">Más Información</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 6: Planificación de Negocios -->
+                <div class="area-card" data-area="business">
+                    <div class="area-icon-container">
+                        <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                        </svg>
+                    </div>
+                    <div class="area-info">
+                        <div>
+                            <h3 data-translate="area6_title">Planificación de Negocios</h3>
+                            <p data-translate="area6_desc">Asesoramiento previo al ingreso al mercado dominicano, estructuración corporativa idónea y gestión de riesgos.</p>
+                        </div>
+                        <a href="javascript:void(0)" class="area-link">
+                            <span data-translate="more_info">Más Información</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 7: Propiedad Intelectual -->
+                <div class="area-card" data-area="intellectual">
+                    <div class="area-icon-container">
+                        <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A5 5 0 0 0 8 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5"></path>
+                            <line x1="9" y1="18" x2="15" y2="18"></line>
+                            <line x1="10" y1="22" x2="14" y2="22"></line>
+                            <circle cx="12" cy="8" r="2"></circle>
+                        </svg>
+                    </div>
+                    <div class="area-info">
+                        <div>
+                            <h3 data-translate="area7_title">Propiedad Intelectual</h3>
+                            <p data-translate="area7_desc">Registro de marcas, nombres comerciales y patentes. Defensa ante infracciones y gestión de derechos de autor.</p>
+                        </div>
+                        <a href="javascript:void(0)" class="area-link">
+                            <span data-translate="more_info">Más Información</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 8: Regulaciones y Licencias -->
+                <div class="area-card" data-area="regulation">
+                    <div class="area-icon-container">
+                        <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <polyline points="9 11 11 13 15 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="area-info">
+                        <div>
+                            <h3 data-translate="area8_title">Regulaciones y Licencias</h3>
+                            <p data-translate="area8_desc">Obtención de registros sanitarios, licencias medioambientales, y cumplimiento corporativo regulatorio.</p>
+                        </div>
+                        <a href="javascript:void(0)" class="area-link">
+                            <span data-translate="more_info">Más Información</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="cta-banner" style="background-image: url('images/yeara-vidal_37.jpg');">
+        <div class="container cta-container">
+            <h2 data-translate="cta_title">Expertos en Asesoramiento Legal y Comercial</h2>
+            <p data-translate="cta_desc">Especialistas en guiar e impulsar inversiones extranjeras seguras en la República Dominicana.</p>
+            <a href="#contacto" class="btn btn-primary" data-translate="cta_btn_text">Iniciar Consulta Legal</a>
+        </div>
+    </section>
+
+    <!-- Team Section (Original Live Website Members and Photos) -->
+    <section class="section-padding" id="equipo">
+        <div class="container">
+            <h2 class="section-title text-center" data-translate="team_title">Nuestro Equipo</h2>
+            <p class="section-subtitle text-center" data-translate="team_subtitle">Abogados y profesionales con alta formación y experiencia dedicados a proteger sus intereses.</p>
+            
+            <div class="team-grid">
+                <!-- Team Member 1: Ingrid Yeara Vidal -->
+                <div class="team-card" data-member="ingrid">
+                    <div class="team-avatar">
+                        <img src="images/ingrid-Yeara.jpg" alt="Ingrid Yeara Vidal">
+                        <div class="team-socials">
+                            <a href="https://www.linkedin.com/pub/ingrid-yeara/2b/3a0/634/en" target="_blank" class="team-social-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Ingrid Yeara Vidal</h3>
+                        <p data-translate="team1_role">Presidente-Gerente General</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 2: Alfredo González -->
+                <div class="team-card" data-member="alfredo">
+                    <div class="team-avatar">
+                        <img src="images/Alfredo-Gonzales.jpg" alt="Alfredo González">
+                        <div class="team-socials">
+                            <a href="https://www.linkedin.com/profile/view?id=216005458" target="_blank" class="team-social-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Alfredo González</h3>
+                        <p data-translate="team2_role">Manager-asociado</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 3: Karla Corominas Yeara -->
+                <div class="team-card" data-member="karla">
+                    <div class="team-avatar">
+                        <img src="images/karla-corominas.jpg" alt="Karla Corominas Yeara">
+                        <div class="team-socials">
+                            <a href="https://www.linkedin.com/profile/view?id=159493069" target="_blank" class="team-social-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Karla Corominas Yeara</h3>
+                        <p data-translate="team3_role">socio</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 4: Lissette Dotel -->
+                <div class="team-card" data-member="lissette">
+                    <div class="team-avatar">
+                        <img src="images/Lissette-Dotel.jpg" alt="Lissette Dotel">
+                        <div class="team-socials">
+                            <a href="https://www.linkedin.com/profile/view?id=374844581" target="_blank" class="team-social-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Lissette Dotel</h3>
+                        <p data-translate="team4_role">Staff</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 5: Francis Checo -->
+                <div class="team-card" data-member="francis">
+                    <div class="team-avatar">
+                        <img src="images/Francis-Checo.jpg" alt="Francis Checo">
+                        <div class="team-socials">
+                            <a href="https://linkedin.com" target="_blank" class="team-social-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Francis Checo</h3>
+                        <p data-translate="team5_role">Litigios</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 6: Yordana Cordero -->
+                <div class="team-card" data-member="yordana">
+                    <div class="team-avatar">
+                        <img src="images/Yordana-Cordero.jpg" alt="Yordana Cordero">
+                        <div class="team-socials">
+                            <a href="https://www.linkedin.com/profile/view?id=349641418" target="_blank" class="team-social-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Yordana Cordero</h3>
+                        <p data-translate="team6_role">Asistente Legal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section & Form (Recommendations #1, #13, #14) -->
+    <section class="section-padding" style="background-color: var(--bg-white);" id="contacto">
+        <div class="container">
+            <h2 class="section-title text-center" data-translate="contact_title">Contáctenos</h2>
+            <p class="section-subtitle text-center" data-translate="contact_subtitle">Póngase en contacto con nosotros para recibir una evaluación personalizada de sus necesidades legales.</p>
+            
+            <div class="contact-grid">
+                <!-- Secure Form -->
+                <div class="contact-card">
+                    <h3 data-translate="send_message_title">Enviar un Mensaje</h3>
+                    
+                    <div class="form-message success" id="form-msg-success" data-translate="msg_success">¡Su mensaje se ha enviado exitosamente! Nos comunicaremos con usted a la brevedad.</div>
+                    <div class="form-message error" id="form-msg-error" data-translate="msg_error">Ocurrió un error al enviar el mensaje. Por favor, intente de nuevo.</div>
+                    
+                    <!-- 
+                        CONFIGURACIÓN DE FORMULARIO (Formspree - Opción B - ACTIVA):
+                        El formulario envía los datos directamente a Formspree de forma segura usando AJAX.
+                        Para producción: Se recomienda crear una cuenta gratuita en Formspree.io, crear un formulario que envíe
+                        a ingrid@yearacorporativo.com, obtener su ID de formulario (ej. f/xoqpznpk) y colocarlo en la variable 
+                        FORMSPREE_ENDPOINT dentro de 'app.js' para ocultar la dirección de email real de bots de spam.
+
+                        NOTA DE INTEGRACIÓN ALTERNATIVA (WordPress - WPForms - Opción A):
+                        Si esta plantilla se monta sobre un WordPress en el futuro, puedes reemplazar este formulario 
+                        por el shortcode de WPForms: [wpforms id="XXXX"]
+                    -->
+                    <form id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name" class="form-label" data-translate="label_name">Nombre Completo</label>
+                                <input type="text" id="name" class="form-control" placeholder="Juan Pérez" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="form-label" data-translate="label_email">Correo Electrónico</label>
+                                <input type="email" id="email" class="form-control" placeholder="juan@correo.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject" class="form-label" data-translate="label_subject">Asunto</label>
+                            <input type="text" id="subject" class="form-control" placeholder="Consulta de inversión..." required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label" data-translate="label_message">Mensaje</label>
+                            <textarea id="message" class="form-control" placeholder="Escriba su mensaje aquí..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" id="btn-submit-form">
+                            <span data-translate="btn_send">Enviar Mensaje</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Info Sidebar & Affiliations -->
+                <div class="contact-info-panel">
+                    <div class="info-box">
+                        <h4 data-translate="info_tel">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            Contacto Telefónico
+                        </h4>
+                        <p><strong>Tel:</strong> +1 (809) 540-6229</p>
+                        <p><strong>Fax:</strong> +1 (809) 540-6130</p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4 data-translate="info_dir">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Dirección de la Firma
+                        </h4>
+                        <p>Av. Lope de Vega, esq. Rafael Augusto Sánchez, No. 33, suite 301, Santo Domingo, República Dominicana.</p>
+                        <p style="margin-top: 10px;">
+                            <a href="https://maps.google.com/?q=Av.+Lope+de+Vega+esq.+Rafael+Augusto+S%C3%A1nchez+Santo+Domingo" target="_blank" style="color: var(--accent); font-weight: 600; text-decoration: underline;" data-translate="view_maps">Ver en Google Maps</a>
+                        </p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4 data-translate="info_member">Membresías Profesionales</h4>
+                        <div class="logo-affiliations">
+                            <a href="https://colegiodeabogados.org.do/" target="_blank" title="Colegio de Abogados de la República Dominicana">
+                                <img src="images/card_logo.png" alt="Colegio de Abogados (CARD)" class="affiliation-logo">
+                            </a>
+                            <a href="http://www.inta.org/Pages/Home.aspx" target="_blank" title="International Trademark Association Member">
+                                <img src="images/inta_logo.png" alt="International Trademark Association (INTA) Member" class="affiliation-logo">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="#inicio" class="logo">
+                    <div class="logo-symbol">YV</div>
+                    <div class="logo-text">
+                        <h2>Yeara Vidal</h2>
+                        <span data-translate="logo_subtitle">Corporativo</span>
+                    </div>
+                </a>
+                <p data-translate="footer_desc">Firma boutique especializada en consultoría comercial, regulaciones y servicios legales de excelencia para inversionistas y corporaciones.</p>
+                <div class="social-links">
+                    <a href="https://linkedin.com" target="_blank" class="social-link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                    <a href="https://twitter.com" target="_blank" class="social-link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4 data-translate="footer_quick_links">Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#inicio" data-translate="nav_home">Inicio</a></li>
+                    <li><a href="#nosotros" data-translate="nav_about">Nosotros</a></li>
+                    <li><a href="#areas" data-translate="nav_practice">Áreas de Práctica</a></li>
+                    <li><a href="#equipo" data-translate="nav_team">Equipo</a></li>
+                    <li><a href="#contacto" data-translate="nav_contact">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4 data-translate="footer_contact_title">Contacto Directo</h4>
+                <div class="footer-contact-list">
+                    <div class="footer-contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Av. Lope de Vega, esq. Rafael Augusto Sánchez, No. 33, Santo Domingo, Rep. Dom.</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span>+1 (809) 540-6229</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span>contacto@yearacorporativo.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-footer">
+            <div class="container sub-footer-container">
+                <p>&copy; <span id="current-year">2026</span> Yeara Vidal. <span data-translate="copyright_rights">Todos los derechos reservados.</span></p>
+                <div class="sub-footer-links">
+                    <a href="#contacto" data-translate="privacy_policy">Política de Privacidad</a>
+                    <a href="#contacto" data-translate="terms">Términos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Team Member Biography Modal -->
+    <div class="modal" id="team-modal">
+        <div class="modal-content team-modal-content">
+            <button class="modal-close" id="btn-team-close">&times;</button>
+            <div class="team-modal-grid">
+                <div class="team-modal-sidebar">
+                    <div class="team-modal-photo">
+                        <img id="team-modal-img" src="" alt="">
+                    </div>
+                    <h3 id="team-modal-name">Nombre</h3>
+                    <p id="team-modal-role" class="team-modal-role-label">Cargo</p>
+                    <div class="team-modal-contact-info">
+                        <a id="team-modal-email-link" href="" class="team-modal-contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <span id="team-modal-email">correo@yearacorporativo.com</span>
+                        </a>
+                        <a id="team-modal-linkedin" href="" target="_blank" class="team-social-link team-modal-contact-item" style="width: auto; height: auto; border-radius: 6px; background-color: rgba(255, 255, 255, 0.05); display: flex;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            <span style="margin-left: 0;">LinkedIn Profile</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="team-modal-body">
+                    <div class="team-modal-tabs">
+                        <button class="team-modal-tab-btn active" data-tab="education" data-translate="tab_education">Educación</button>
+                        <button class="team-modal-tab-btn" data-tab="experience" data-translate="tab_experience">Experiencia / Ocupación</button>
+                    </div>
+                    <div class="team-modal-tab-content active" id="team-modal-tab-education">
+                        <!-- Education content dynamically injected -->
+                    </div>
+                    <div class="team-modal-tab-content" id="team-modal-tab-experience">
+                        <!-- Experience content dynamically injected -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Areas of Practice Detail Modal -->
+    <div class="modal" id="area-modal">
+        <div class="modal-content area-modal-content">
+            <button class="modal-close" id="btn-area-close">&times;</button>
+            <div class="area-modal-header">
+                <div class="area-modal-icon" id="area-modal-icon-container">
+                    <!-- Icon SVG dynamically injected -->
+                </div>
+                <h3 id="area-modal-title">Especialidad Legal</h3>
+            </div>
+            <div class="area-modal-body-wrapper">
+                <div class="area-modal-desc-body" id="area-modal-body-content">
+                    <!-- Description content dynamically injected -->
+                </div>
+            </div>
+            <div class="area-modal-footer">
+                <a href="#contacto" class="btn btn-primary" id="btn-area-consult" data-translate="cta_consultation">Agendar Consulta</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript logic -->
+    <script src="app.js"></script>
+</body>
+</html>
