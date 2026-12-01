@@ -2,6 +2,20 @@
 // app.js los combina con el resto de las traducciones del sitio.
 window.EXTRA_TRANSLATIONS = {
     es: {
+        hf_eyebrow: "Preguntas frecuentes",
+        hf_title: "Respuestas rápidas sobre la firma",
+        hf_q1: "¿Qué servicios legales ofrece Yeara Vidal & Asociados?",
+        hf_a1: "Asesoría en banca y finanzas, derecho corporativo y societario, derecho tributario, inmobiliario y turismo, litigios, planificación de negocios, propiedad intelectual y regulaciones y licencias. A través de YV Recupera también gestionamos cobros prelegales y judiciales.",
+        hf_q2: "¿Asesoran a inversionistas extranjeros en República Dominicana?",
+        hf_a2: "Sí. Es una de las especialidades de la firma: estructuración corporativa, constitución de sociedades, régimen fiscal, permisos y licencias, y marcos regulatorios de sectores como turismo, cine y zonas francas.",
+        hf_q3: "¿Desde cuándo trabaja la firma?",
+        hf_a3: "Yeara Vidal & Asociados ejerce en Santo Domingo desde 1990. Su socia fundadora, la Lic. Ingrid Yeara Vidal, tiene más de 30 años de trayectoria en derecho corporativo.",
+        hf_q4: "¿Dónde están ubicados y en qué horario atienden?",
+        hf_a4: "En la Av. Lope de Vega esq. Rafael Augusto Sánchez No. 33, suite 301, Santo Domingo, Distrito Nacional. Atendemos de lunes a viernes, de 8:30 a.m. a 5:30 p.m.",
+        hf_q5: "¿Cómo solicito una consulta?",
+        hf_a5: "Complete el formulario de contacto de esta página, llame al +1 (809) 540-6229 o escriba a ingrid@yearacorporativo.com. Le respondemos con una evaluación de su caso.",
+        hf_q6: "¿Gestionan el cobro de carteras vencidas?",
+        hf_a6: "Sí, mediante YV Recupera, nuestra división de cobros: gestión prelegal con agentes y tecnología propia, y cobro judicial con abogados de la firma (pagarés, facturas y embargos).",
         nav_collections: "Cobros",
 
         // Aviso en la portada
@@ -187,6 +201,20 @@ window.EXTRA_TRANSLATIONS = {
         rc_side_firm: "YV Recupera es la división de gestión de cobros de Yeara Vidal & Asociados, firma de abogados desde 1990."
     },
     en: {
+        hf_eyebrow: "FAQ",
+        hf_title: "Quick answers about the firm",
+        hf_q1: "What legal services does Yeara Vidal & Associates offer?",
+        hf_a1: "Advice on banking and finance, corporate law, tax law, real estate and tourism, litigation, business planning, intellectual property, and regulatory and licensing matters. Through YV Recupera we also handle pre-legal and judicial debt collection.",
+        hf_q2: "Do you advise foreign investors in the Dominican Republic?",
+        hf_a2: "Yes. It is one of the firm's specialties: corporate structuring, company formation, tax regime, permits and licenses, and the regulatory frameworks of sectors such as tourism, film and free trade zones.",
+        hf_q3: "How long has the firm been practicing?",
+        hf_a3: "Yeara Vidal & Associates has practiced in Santo Domingo since 1990. Its founding partner, Ingrid Yeara Vidal, has more than 30 years of experience in corporate law.",
+        hf_q4: "Where are you located and what are your office hours?",
+        hf_a4: "Av. Lope de Vega corner Rafael Augusto Sánchez No. 33, suite 301, Santo Domingo, National District. We are open Monday to Friday, 8:30 a.m. to 5:30 p.m.",
+        hf_q5: "How do I request a consultation?",
+        hf_a5: "Fill in the contact form on this page, call +1 (809) 540-6229 or email ingrid@yearacorporativo.com. We will reply with an assessment of your matter.",
+        hf_q6: "Do you collect overdue receivables?",
+        hf_a6: "Yes, through YV Recupera, our collections division: pre-legal management with agents and our own technology, and judicial collection by the firm's attorneys (promissory notes, invoices and attachments).",
         nav_collections: "Collections",
 
         teaser_eyebrow: "New division",

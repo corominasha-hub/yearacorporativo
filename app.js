@@ -491,42 +491,45 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    if (langEsBtn && langEnBtn) {
-        langEsBtn.addEventListener('click', () => {
-            langEsBtn.classList.add('active');
-            langEnBtn.classList.remove('active');
-            applyTranslations('es');
-            try { localStorage.setItem('yv_lang', 'es'); } catch (e) {}
-            document.documentElement.lang = 'es';
-        });
+    // Cada idioma tiene su propia URL (/ y /en/). El botón de idioma lleva a la
+    // versión equivalente de la página; el contenido ya viene en HTML en ese idioma.
+    const rootEl = document.documentElement;
+    const pageLang = rootEl.getAttribute('data-page-lang') || 'es';
+    const altUrl = { es: rootEl.getAttribute('data-alt-es'), en: rootEl.getAttribute('data-alt-en') };
+    activeLang = pageLang;
+    if (pageLang !== 'es') applyTranslations(pageLang);
 
-        langEnBtn.addEventListener('click', () => {
-            langEnBtn.classList.add('active');
-            langEsBtn.classList.remove('active');
-            applyTranslations('en');
-            document.documentElement.lang = 'en';
-            try { localStorage.setItem('yv_lang', 'en'); } catch (e) {}
-        });
+    function goToLang(lang) {
+        try { localStorage.setItem('yv_lang', lang); } catch (e) {}
+        if (lang === pageLang) return;
+        if (altUrl[lang]) {
+            window.location.href = altUrl[lang] + window.location.hash;
+        } else {
+            applyTranslations(lang);
+            rootEl.lang = lang;
+            if (langEsBtn && langEnBtn) {
+                langEsBtn.classList.toggle('active', lang === 'es');
+                langEnBtn.classList.toggle('active', lang === 'en');
+            }
+        }
+    }
+    if (langEsBtn && langEnBtn) {
+        langEsBtn.addEventListener('click', () => goToLang('es'));
+        langEnBtn.addEventListener('click', () => goToLang('en'));
     }
 
-    // 6b. Compatibilidad con el sitio anterior (WordPress) y elección de idioma
-    //     - ?lang=es / ?lang=en          → idioma indicado (el sitio viejo usaba ?lang=es)
-    //     - ?page_id=2649|2250|834|3103  → lleva a Nosotros | Áreas | Equipo | Contacto
-    //     - Sin parámetro: inglés si el navegador del visitante no está en español
+    // 6b. Compatibilidad con el sitio anterior (WordPress)
+    //     - ?lang=en  → versión en inglés de la página
+    //     - ?page_id=2649|2250|834|3103  → Nosotros | Áreas | Equipo | Contacto
+    //     No se cambia el idioma automáticamente: cada URL muestra siempre su idioma.
     (function initFromUrl() {
         const params = new URLSearchParams(window.location.search);
         const legacyPages = { '2649': 'nosotros', '2250': 'areas', '834': 'equipo', '3103': 'contacto' };
-        let lang = params.get('lang');
-        if (lang !== 'es' && lang !== 'en') {
-            try { lang = localStorage.getItem('yv_lang'); } catch (e) { lang = null; }
-        }
-        if (lang !== 'es' && lang !== 'en') {
-            const nav = (navigator.language || 'es').toLowerCase();
-            lang = nav.startsWith('es') ? 'es' : 'en';
-        }
-        if (lang === 'en' && langEnBtn) langEnBtn.click();
-
         const target = legacyPages[params.get('page_id')];
+        if (params.get('lang') === 'en' && pageLang !== 'en' && altUrl.en) {
+            window.location.replace(altUrl.en + (target ? '#' + target : window.location.hash));
+            return;
+        }
         if (params.has('page_id') || params.has('lang')) {
             const clean = window.location.pathname + (target ? '#' + target : window.location.hash);
             window.history.replaceState(null, '', clean);
@@ -907,7 +910,7 @@ document.addEventListener('DOMContentLoaded', () => {
     teamCards.forEach(card => {
         card.addEventListener('click', (e) => {
             // Prevent trigger if clicking the social linkedin link directly
-            if (e.target.closest('.team-social-link')) {
+            if (e.target.closest('.team-social-link') || e.target.closest('a')) {
                 return;
             }
 
@@ -1291,7 +1294,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Event listener for practice area cards
     areaCards.forEach(card => {
-        card.addEventListener('click', () => {
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('a')) return;
             const areaKey = card.getAttribute('data-area');
             if (areaKey) {
                 currentOpenArea = areaKey;
