@@ -16,7 +16,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = "https://yearacorporativo.com"
-VERSION = "20261201c"
+VERSION = "20261201d"
 DATA = json.load(open(os.path.join(ROOT, "tools", "sitedata.json"), encoding="utf-8"))
 T = DATA["translations"]
 TEAM = DATA["teamBios"]

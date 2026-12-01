@@ -12,7 +12,7 @@ const SITE_CONFIG = {
 
     // Número de WhatsApp Business en formato internacional, solo dígitos (ej. '18095406229').
     // Mientras esté vacío, el botón flotante de WhatsApp no se muestra.
-    WHATSAPP_NUMBER: ''
+    WHATSAPP_NUMBER: '18095434277'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
