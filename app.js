@@ -172,10 +172,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 language: activeLang
             };
 
+            // Campos adicionales (p. ej. formulario empresarial de YV Recupera)
+            const extras = [...contactForm.querySelectorAll('[data-extra-label]')]
+                .filter(el => (el.type !== 'radio' || el.checked) && String(el.value || '').trim() !== '')
+                .map(el => [el.getAttribute('data-extra-label'), String(el.value).trim()]);
+            extras.forEach(([k, v]) => { data[k] = v; });
+            const prefix = contactForm.getAttribute('data-subject-prefix') || 'Consulta Web';
+
             // Respaldo sin Formspree: abrir correo prellenado
             if (!SITE_CONFIG.FORMSPREE_ID) {
-                const body = `Nombre: ${data.name}\nCorreo: ${data.email}\nTeléfono: ${data.phone}\nÁrea: ${data.area}\n\n${data.message}`;
-                window.location.href = `mailto:${SITE_CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent('Consulta Web: ' + data.subject)}&body=${encodeURIComponent(body)}`;
+                const extraLines = extras.map(([k, v]) => `${k}: ${v}`).join('\n');
+                const body = `Nombre: ${data.name}\nCorreo: ${data.email}\nTeléfono: ${data.phone}\nÁrea: ${data.area}\n${extraLines ? extraLines + '\n' : ''}\n${data.message}`;
+                window.location.href = `mailto:${SITE_CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent(prefix + ': ' + data.subject)}&body=${encodeURIComponent(body)}`;
                 successMsg.textContent = t('msg_mailto');
                 successMsg.style.display = 'block';
                 return;
@@ -187,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             fetch(`https://formspree.io/f/${SITE_CONFIG.FORMSPREE_ID}`, {
                 method: 'POST',
-                body: JSON.stringify({ ...data, _subject: `Consulta Web [${data.area}]: ${data.subject}`, _replyto: data.email }),
+                body: JSON.stringify({ ...data, _subject: `${prefix} [${data.area}]: ${data.subject}`, _replyto: data.email }),
                 headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }
             })
             .then(response => {
@@ -450,6 +458,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentOpenMember = null;
     let currentOpenArea = null;
+    // Traducciones adicionales de otras páginas (p. ej. recupera-i18n.js)
+    if (window.EXTRA_TRANSLATIONS) {
+        Object.keys(window.EXTRA_TRANSLATIONS).forEach(lang => {
+            translations[lang] = Object.assign(translations[lang] || {}, window.EXTRA_TRANSLATIONS[lang]);
+        });
+    }
+
     let activeLang = 'es';
 
     function applyTranslations(lang) {
@@ -481,6 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
             langEsBtn.classList.add('active');
             langEnBtn.classList.remove('active');
             applyTranslations('es');
+            try { localStorage.setItem('yv_lang', 'es'); } catch (e) {}
             document.documentElement.lang = 'es';
         });
 
@@ -489,6 +505,7 @@ document.addEventListener('DOMContentLoaded', () => {
             langEsBtn.classList.remove('active');
             applyTranslations('en');
             document.documentElement.lang = 'en';
+            try { localStorage.setItem('yv_lang', 'en'); } catch (e) {}
         });
     }
 
@@ -500,6 +517,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const params = new URLSearchParams(window.location.search);
         const legacyPages = { '2649': 'nosotros', '2250': 'areas', '834': 'equipo', '3103': 'contacto' };
         let lang = params.get('lang');
+        if (lang !== 'es' && lang !== 'en') {
+            try { lang = localStorage.getItem('yv_lang'); } catch (e) { lang = null; }
+        }
         if (lang !== 'es' && lang !== 'en') {
             const nav = (navigator.language || 'es').toLowerCase();
             lang = nav.startsWith('es') ? 'es' : 'en';
@@ -532,6 +552,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         navLinks.forEach(link => {
+            if (link.dataset.staticActive) return;
             link.classList.remove('active');
             if (link.getAttribute('href') === `#${current}`) {
                 link.classList.add('active');
@@ -1378,5 +1399,14 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         revealEls.forEach(el => el.classList.add('is-visible'));
     }
+
+
+    // 12. YV Recupera: los botones de la portada preseleccionan "propuesta" o "reunión"
+    document.querySelectorAll('[data-request]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const radio = document.querySelector(`input[name="solicitud"][value="${btn.dataset.request}"]`);
+            if (radio) radio.checked = true;
+        });
+    });
 
 });
