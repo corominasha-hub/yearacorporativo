@@ -1,5 +1,20 @@
 // Yeara Vidal - Modern Corporate Law Firm JavaScript Logic
 
+// =====================================================================
+//  CONFIGURACIÓN DEL SITIO — editar solo estos valores
+// =====================================================================
+const SITE_CONFIG = {
+    // ID del formulario de Formspree (formspree.io → New Form → copiar el ID, ej. 'xoqpznpk').
+    // Mientras esté vacío, el formulario abre el correo del visitante con el mensaje
+    // ya redactado y dirigido a CONTACT_EMAIL, así ninguna consulta se pierde.
+    FORMSPREE_ID: '',
+    CONTACT_EMAIL: 'ingrid@yearacorporativo.com',
+
+    // Número de WhatsApp Business en formato internacional, solo dígitos (ej. '18095406229').
+    // Mientras esté vacío, el botón flotante de WhatsApp no se muestra.
+    WHATSAPP_NUMBER: ''
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     
     // 1. Dynamic Copyright Year (Recommendation #15)
@@ -16,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileMenuToggle.addEventListener('click', () => {
             navMenu.classList.toggle('open');
             mobileMenuToggle.classList.toggle('active');
+            mobileMenuToggle.setAttribute('aria-expanded', navMenu.classList.contains('open') ? 'true' : 'false');
             
             // Hamburger to Close icon animation
             const spans = mobileMenuToggle.querySelectorAll('span');
@@ -81,69 +97,123 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
         startSlideShow();
+
+        const heroEl = document.querySelector('.hero-slider');
+        if (heroEl) {
+            // Pausar al pasar el cursor
+            heroEl.addEventListener('mouseenter', stopSlideShow);
+            heroEl.addEventListener('mouseleave', startSlideShow);
+
+            // Deslizar con el dedo en móvil
+            let touchX = null;
+            heroEl.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+            heroEl.addEventListener('touchend', (e) => {
+                if (touchX === null) return;
+                const dx = e.changedTouches[0].clientX - touchX;
+                if (Math.abs(dx) > 50) {
+                    showSlide((currentSlide + (dx < 0 ? 1 : slides.length - 1)) % slides.length);
+                    startSlideShow();
+                }
+                touchX = null;
+            }, { passive: true });
+        }
+
+        // No avanzar mientras la pestaña está oculta
+        document.addEventListener('visibilitychange', () => {
+            document.hidden ? stopSlideShow() : startSlideShow();
+        });
     }
 
 
-    // --- CONFIGURACIÓN DE FORMULARIO (Formspree - Opción B) ---
-    // Para producción, regístrate gratis en Formspree.io y reemplaza este email por tu Form ID (ej. 'https://formspree.io/f/tu_id')
-    // para ocultar tu correo de los bots de spam.
-    const FORMSPREE_ENDPOINT = 'https://formspree.io/ingrid@yearacorporativo.com';
-
-    // 5. Secure Contact Form Submission (Recommendation #1)
+    // 5. Formulario de contacto
+    //    - Con FORMSPREE_ID: envío directo (AJAX) a Formspree.
+    //    - Sin FORMSPREE_ID: abre el cliente de correo con el mensaje prellenado.
     const contactForm = document.getElementById('contact-form');
     const successMsg = document.getElementById('form-msg-success');
     const errorMsg = document.getElementById('form-msg-error');
     const submitBtn = document.getElementById('btn-submit-form');
 
+    const t = (key) => (translations[activeLang] && translations[activeLang][key]) || translations.es[key] || '';
+
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            
-            // Feedback UI
             successMsg.style.display = 'none';
             errorMsg.style.display = 'none';
+
+            // Validación
+            const fields = ['name', 'email', 'subject', 'message'].map(id => document.getElementById(id));
+            let valid = true;
+            fields.forEach(f => {
+                const ok = f.value.trim() !== '' && (f.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()));
+                f.classList.toggle('is-invalid', !ok);
+                f.setAttribute('aria-invalid', ok ? 'false' : 'true');
+                if (!ok) valid = false;
+            });
+            const consent = document.getElementById('consent');
+            if (consent && !consent.checked) valid = false;
+            if (!valid) {
+                errorMsg.textContent = t('msg_invalid');
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Anti-spam: si el campo trampa tiene contenido, es un bot
+            const honeypot = contactForm.querySelector('input[name="_gotcha"]');
+            if (honeypot && honeypot.value) return;
+
+            const data = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: (document.getElementById('phone') || {}).value || '',
+                area: (document.getElementById('area') || {}).value || '',
+                subject: document.getElementById('subject').value.trim(),
+                message: document.getElementById('message').value.trim(),
+                language: activeLang
+            };
+
+            // Respaldo sin Formspree: abrir correo prellenado
+            if (!SITE_CONFIG.FORMSPREE_ID) {
+                const body = `Nombre: ${data.name}\nCorreo: ${data.email}\nTeléfono: ${data.phone}\nÁrea: ${data.area}\n\n${data.message}`;
+                window.location.href = `mailto:${SITE_CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent('Consulta Web: ' + data.subject)}&body=${encodeURIComponent(body)}`;
+                successMsg.textContent = t('msg_mailto');
+                successMsg.style.display = 'block';
+                return;
+            }
+
             const originalBtnHtml = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.innerHTML = 'Enviando...';
+            submitBtn.innerHTML = t('btn_sending');
 
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const subject = document.getElementById('subject').value;
-            const message = document.getElementById('message').value;
-
-            // Formspree API Submission (Option B)
-            fetch(FORMSPREE_ENDPOINT, {
+            fetch(`https://formspree.io/f/${SITE_CONFIG.FORMSPREE_ID}`, {
                 method: 'POST',
-                body: JSON.stringify({
-                    name: name,
-                    email: email,
-                    _subject: `Consulta Web: ${subject}`,
-                    message: message
-                }),
-                headers: {
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json'
-                }
+                body: JSON.stringify({ ...data, _subject: `Consulta Web [${data.area}]: ${data.subject}`, _replyto: data.email }),
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }
             })
             .then(response => {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnHtml;
-
                 if (response.ok) {
+                    successMsg.textContent = t('msg_success');
                     successMsg.style.display = 'block';
                     contactForm.reset();
-                    // Scroll to message
                     successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form: 'contacto', area: data.area });
                 } else {
-                    errorMsg.style.display = 'block';
+                    throw new Error('HTTP ' + response.status);
                 }
             })
             .catch(error => {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnHtml;
+                errorMsg.textContent = t('msg_error');
                 errorMsg.style.display = 'block';
                 console.error('Error al enviar el formulario:', error);
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
             });
+        });
+
+        contactForm.querySelectorAll('.form-control').forEach(f => {
+            f.addEventListener('input', () => f.classList.remove('is-invalid'));
         });
     }
 
@@ -154,7 +224,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const translations = {
         es: {
             phone_label: "+1 (809) 540-6229",
-            login_btn: "Iniciar Sesión",
             logo_subtitle: "Corporativo",
             nav_home: "Inicio",
             nav_about: "Nosotros",
@@ -174,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
             about_p1: "En Yeara Vidal, nos especializamos en brindar asesoramiento legal de primer nivel para empresas locales e internacionales. Contamos con una sólida trayectoria en estructuraciones comerciales, inversiones extranjeras y protección regulatoria.",
             about_p2: "Entendemos que el mundo de los negocios exige respuestas rápidas, efectivas y con un profundo conocimiento de la legislación local. Nuestro compromiso es acompañarle en cada etapa del desarrollo corporativo de su negocio.",
             feat1_title: "Seguridad Jurídica",
-            feat1_desc: "Mitigación absoluta de riesgos.",
+            feat1_desc: "Prevención y gestión de riesgos legales.",
             feat2_title: "Atención Ágil",
             feat2_desc: "Respuestas rápidas y personalizadas.",
             exp_badge: "Años de Trayectoria",
@@ -224,12 +293,42 @@ document.addEventListener('DOMContentLoaded', () => {
             footer_quick_links: "Enlaces Rápidos",
             footer_contact_title: "Contacto Directo",
             copyright_rights: "Todos los derechos reservados.",
+            skip_link: "Saltar al contenido",
+            hero_call: "Llamar ahora",
+            eyebrow_about: "La Firma",
+            eyebrow_areas: "Servicios",
+            eyebrow_team: "Profesionales",
+            eyebrow_contact: "Hablemos",
+            eyebrow_process: "Cómo Trabajamos",
+            step1_title: "Consulta inicial",
+            step1_desc: "Escuchamos su proyecto, identificamos sus necesidades y el marco legal aplicable.",
+            step2_title: "Estrategia y estructura",
+            step2_desc: "Diseñamos la estructura societaria, contractual y fiscal más conveniente.",
+            step3_title: "Registros y licencias",
+            step3_desc: "Gestionamos constituciones, registros y permisos ante las instituciones competentes.",
+            step4_title: "Acompañamiento continuo",
+            step4_desc: "Le asistimos en el cumplimiento y crecimiento de su negocio a largo plazo.",
+            team_view: "Ver perfil",
+            since_label: "Desde",
+            hours_label: "Horario:",
+            hours_value: "Lunes a viernes, 8:30 a. m. – 5:30 p. m.",
+            mab_call: "Llamar",
+            mab_write: "Escribir",
+            stat_areas: "Áreas de Práctica",
+            stat_lang: "Atención Bilingüe",
+            stat_inta: "Miembro Internacional",
+            label_phone: "Teléfono / WhatsApp",
+            label_area: "Área de Interés",
+            opt_general: "Consulta general",
+            opt_fdi: "Inversión extranjera",
+            consent_text: "He leído y acepto la",
+            form_disclaimer: "El envío de este formulario no crea una relación abogado-cliente. No incluya información confidencial en su primer mensaje.",
+            msg_invalid: "Por favor complete los campos obligatorios, use un correo válido y acepte la Política de Privacidad.",
+            msg_mailto: "Se abrió su programa de correo con el mensaje listo. Solo debe presionar Enviar.",
+            btn_sending: "Enviando...",
+            wa_message: "Hola, me gustaría solicitar información sobre sus servicios legales.",
             privacy_policy: "Política de Privacidad",
-            terms: "Términos de Uso",
-            portal_title: "Acceso Clientes",
-            label_user: "Usuario",
-            label_pass: "Contraseña",
-            btn_login_submit: "Entrar",
+            terms: "Aviso Legal",
             msg_success: "¡Su mensaje se ha enviado exitosamente! Nos comunicaremos con usted a la brevedad.",
             msg_error: "Ocurrió un error al enviar el mensaje. Por favor, intente de nuevo.",
             tab_education: "Educación",
@@ -237,7 +336,6 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         en: {
             phone_label: "+1 (809) 540-6229",
-            login_btn: "Client Login",
             logo_subtitle: "Corporate Law",
             nav_home: "Home",
             nav_about: "About Us",
@@ -257,7 +355,7 @@ document.addEventListener('DOMContentLoaded', () => {
             about_p1: "At Yeara Vidal, we specialize in providing top-tier legal advice for local and international companies. We have a solid track record in corporate structures, foreign investment, and regulatory protection.",
             about_p2: "We understand that the business world demands fast, effective answers with deep knowledge of local legislation. Our commitment is to accompany you in each phase of your corporate business development.",
             feat1_title: "Legal Security",
-            feat1_desc: "Absolute risk mitigation.",
+            feat1_desc: "Legal risk prevention and management.",
             feat2_title: "Agile Service",
             feat2_desc: "Fast and personalized answers.",
             exp_badge: "Years of Experience",
@@ -307,12 +405,42 @@ document.addEventListener('DOMContentLoaded', () => {
             footer_quick_links: "Quick Links",
             footer_contact_title: "Direct Contact",
             copyright_rights: "All rights reserved.",
+            skip_link: "Skip to content",
+            hero_call: "Call now",
+            eyebrow_about: "The Firm",
+            eyebrow_areas: "Services",
+            eyebrow_team: "Professionals",
+            eyebrow_contact: "Let's Talk",
+            eyebrow_process: "How We Work",
+            step1_title: "Initial consultation",
+            step1_desc: "We listen to your project and identify your needs and the applicable legal framework.",
+            step2_title: "Strategy and structure",
+            step2_desc: "We design the most suitable corporate, contractual and tax structure.",
+            step3_title: "Registrations and licenses",
+            step3_desc: "We handle incorporations, registrations and permits before the competent authorities.",
+            step4_title: "Ongoing support",
+            step4_desc: "We support your business's compliance and growth over the long term.",
+            team_view: "View profile",
+            since_label: "Since",
+            hours_label: "Office hours:",
+            hours_value: "Monday to Friday, 8:30 a.m. – 5:30 p.m. (AST)",
+            mab_call: "Call",
+            mab_write: "Write",
+            stat_areas: "Practice Areas",
+            stat_lang: "Bilingual Service",
+            stat_inta: "International Member",
+            label_phone: "Phone / WhatsApp",
+            label_area: "Area of Interest",
+            opt_general: "General inquiry",
+            opt_fdi: "Foreign investment",
+            consent_text: "I have read and accept the",
+            form_disclaimer: "Submitting this form does not create an attorney-client relationship. Please do not include confidential information in your first message.",
+            msg_invalid: "Please complete the required fields, use a valid email and accept the Privacy Policy.",
+            msg_mailto: "Your email program has opened with the message ready. Just press Send.",
+            btn_sending: "Sending...",
+            wa_message: "Hello, I would like to request information about your legal services.",
             privacy_policy: "Privacy Policy",
-            terms: "Terms of Use",
-            portal_title: "Client Access",
-            label_user: "Username",
-            label_pass: "Password",
-            btn_login_submit: "Enter",
+            terms: "Legal Notice",
             msg_success: "Your message has been sent successfully! We will contact you shortly.",
             msg_error: "An error occurred while sending your message. Please try again.",
             tab_education: "Education",
@@ -363,6 +491,31 @@ document.addEventListener('DOMContentLoaded', () => {
             document.documentElement.lang = 'en';
         });
     }
+
+    // 6b. Compatibilidad con el sitio anterior (WordPress) y elección de idioma
+    //     - ?lang=es / ?lang=en          → idioma indicado (el sitio viejo usaba ?lang=es)
+    //     - ?page_id=2649|2250|834|3103  → lleva a Nosotros | Áreas | Equipo | Contacto
+    //     - Sin parámetro: inglés si el navegador del visitante no está en español
+    (function initFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const legacyPages = { '2649': 'nosotros', '2250': 'areas', '834': 'equipo', '3103': 'contacto' };
+        let lang = params.get('lang');
+        if (lang !== 'es' && lang !== 'en') {
+            const nav = (navigator.language || 'es').toLowerCase();
+            lang = nav.startsWith('es') ? 'es' : 'en';
+        }
+        if (lang === 'en' && langEnBtn) langEnBtn.click();
+
+        const target = legacyPages[params.get('page_id')];
+        if (params.has('page_id') || params.has('lang')) {
+            const clean = window.location.pathname + (target ? '#' + target : window.location.hash);
+            window.history.replaceState(null, '', clean);
+        }
+        if (target) {
+            const el = document.getElementById(target);
+            if (el) setTimeout(() => el.scrollIntoView(), 50);
+        }
+    })();
 
     // 7. Scroll Spy (highlight nav link on scroll)
     const sections = document.querySelectorAll('section, header');
@@ -1103,6 +1256,18 @@ document.addEventListener('DOMContentLoaded', () => {
         areaModalBody.innerHTML = area[activeLang];
     }
 
+    // Accesibilidad: abrir tarjetas con teclado (Enter / Espacio)
+    document.querySelectorAll('.area-card, .team-card').forEach(card => {
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.addEventListener('keydown', (e) => {
+            if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
+                e.preventDefault();
+                card.click();
+            }
+        });
+    });
+
     // Event listener for practice area cards
     areaCards.forEach(card => {
         card.addEventListener('click', () => {
@@ -1148,5 +1313,70 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+
+    // 10. Botón flotante de WhatsApp
+    const waBtn = document.getElementById('whatsapp-float');
+    if (waBtn && SITE_CONFIG.WHATSAPP_NUMBER) {
+        const waText = () => encodeURIComponent(t('wa_message'));
+        waBtn.href = `https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${waText()}`;
+        waBtn.hidden = false;
+        const mabWa = document.getElementById('mab-whatsapp');
+        if (mabWa) {
+            mabWa.hidden = false;
+            mabWa.href = waBtn.href;
+            mabWa.addEventListener('click', () => {
+                mabWa.href = `https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${waText()}`;
+            });
+        }
+        waBtn.addEventListener('click', () => {
+            waBtn.href = `https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${waText()}`;
+            if (typeof window.gtag === 'function') window.gtag('event', 'contact_whatsapp');
+        });
+    }
+
+
+    // 11. Experiencia de usuario: header, progreso, volver arriba, apariciones
+    const headerEl = document.querySelector('header');
+    const progressEl = document.getElementById('scroll-progress');
+    const backTop = document.getElementById('back-to-top');
+    let ticking = false;
+
+    function onScrollUX() {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (headerEl) headerEl.classList.toggle('scrolled', y > 40);
+        if (progressEl) progressEl.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+        if (backTop) backTop.classList.toggle('show', y > 700);
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) { window.requestAnimationFrame(onScrollUX); ticking = true; }
+    }, { passive: true });
+    onScrollUX();
+
+    if (backTop) {
+        backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Escalonar las tarjetas que entran juntas
+                    const siblings = Array.from(entry.target.parentElement.children).filter(el => el.classList.contains('reveal'));
+                    const idx = Math.max(0, siblings.indexOf(entry.target));
+                    entry.target.style.transitionDelay = Math.min(idx % 4, 3) * 90 + 'ms';
+                    entry.target.classList.add('is-visible');
+                    entry.target.addEventListener('transitionend', () => { entry.target.style.transitionDelay = ''; }, { once: true });
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => io.observe(el));
+    } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+    }
 
 });
