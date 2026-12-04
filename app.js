@@ -14,35 +14,46 @@ const SITE_CONFIG = {
     // Mientras esté vacío, el botón flotante de WhatsApp no se muestra.
     WHATSAPP_NUMBER: '18095434277',
 
-    // ID de medición de Google Analytics 4 (formato 'G-XXXXXXXXXX').
-    // Mientras esté vacío no se carga ninguna analítica.
-    GA4_ID: ''
+    // Google Tag Manager (formato 'GTM-XXXXXXX'). Las etiquetas (GA4, etc.) se configuran en tagmanager.google.com.
+    GTM_ID: '',   // contenedor creado: 'GTM-WPHCV4B3' (no activar a la vez que GA4_ID para no duplicar datos)
+    // Opcional: ID de Google Analytics 4 directo (formato 'G-XXXXXXXXXX'), solo si no se usa GTM.
+    GA4_ID: 'G-VBSXBY8B63'
 };
 
-// Google Analytics 4: se carga después de la página para no afectar la velocidad
+// Medición: GTM o GA4, cargados después de la página para no afectar la velocidad
 window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
-if (SITE_CONFIG.GA4_ID) {
+if (SITE_CONFIG.GTM_ID || SITE_CONFIG.GA4_ID) {
     window.gtag = gtag;
-    gtag('js', new Date());
-    gtag('config', SITE_CONFIG.GA4_ID, { anonymize_ip: true });
+    if (SITE_CONFIG.GTM_ID) window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    if (SITE_CONFIG.GA4_ID) { gtag('js', new Date()); gtag('config', SITE_CONFIG.GA4_ID); }
     window.addEventListener('load', () => {
         const s = document.createElement('script');
         s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + SITE_CONFIG.GA4_ID;
+        s.src = SITE_CONFIG.GTM_ID
+            ? 'https://www.googletagmanager.com/gtm.js?id=' + SITE_CONFIG.GTM_ID
+            : 'https://www.googletagmanager.com/gtag/js?id=' + SITE_CONFIG.GA4_ID;
         document.head.appendChild(s);
     });
-    // Clics de contacto: WhatsApp, teléfono y correo
-    document.addEventListener('click', (ev) => {
-        const a = ev.target.closest && ev.target.closest('a[href]');
-        if (!a) return;
-        const href = a.getAttribute('href') || '';
-        const where = (a.closest('[class]') || a).className.toString().split(' ')[0] || 'link';
-        if (/wa\.me|whatsapp/i.test(href)) gtag('event', 'contact_whatsapp', { location: where, page_path: location.pathname });
-        else if (href.startsWith('tel:')) gtag('event', 'contact_phone', { location: where, page_path: location.pathname });
-        else if (href.startsWith('mailto:')) gtag('event', 'contact_email', { location: where, page_path: location.pathname });
-    }, { capture: true });
 }
+// Eventos de contacto. En GTM se usan como "Evento personalizado" con estos nombres:
+// contact_whatsapp, contact_phone, contact_email y generate_lead (formulario enviado).
+function trackEvent(name, params) {
+    if (!(SITE_CONFIG.GTM_ID || SITE_CONFIG.GA4_ID)) return;
+    if (SITE_CONFIG.GA4_ID && !SITE_CONFIG.GTM_ID) gtag('event', name, params);
+    else window.dataLayer.push(Object.assign({ event: name }, params));
+}
+window.trackEvent = trackEvent;
+document.addEventListener('click', (ev) => {
+    const a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const where = (a.closest('[class]') || a).className.toString().split(' ')[0] || 'link';
+    const p = { link_location: where, page_path: location.pathname };
+    if (/wa\.me|whatsapp/i.test(href)) trackEvent('contact_whatsapp', p);
+    else if (href.startsWith('tel:')) trackEvent('contact_phone', p);
+    else if (href.startsWith('mailto:')) trackEvent('contact_email', p);
+}, { capture: true });
 
 document.addEventListener('DOMContentLoaded', () => {
     // Mapa: se carga solo cuando la persona lo pide (portada más rápida)
@@ -246,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     successMsg.style.display = 'block';
                     contactForm.reset();
                     successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form: 'contacto', area: data.area });
+                    trackEvent('generate_lead', { form_name: prefix, lead_area: data.area, page_path: location.pathname });
                 } else {
                     throw new Error('HTTP ' + response.status);
                 }
