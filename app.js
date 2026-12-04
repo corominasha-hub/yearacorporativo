@@ -187,8 +187,9 @@ document.addEventListener('DOMContentLoaded', () => {
             // Campos adicionales (p. ej. formulario empresarial de YV Recupera)
             const extras = [...contactForm.querySelectorAll('[data-extra-label]')]
                 .filter(el => (el.type !== 'radio' || el.checked) && String(el.value || '').trim() !== '')
-                .map(el => [el.getAttribute('data-extra-label'), String(el.value).trim()]);
-            extras.forEach(([k, v]) => { data[k] = v; });
+                .map(el => [el.getAttribute('data-extra-label'), String(el.value).trim(), el.name]);
+            // Se envían con el atributo name (empresa, cargo, sector…), que son los campos declarados en Formspree
+            extras.forEach(([, v, n]) => { if (n) data[n] = v; });
             const prefix = contactForm.getAttribute('data-subject-prefix') || 'Consulta Web';
 
             // Respaldo sin Formspree: abrir correo prellenado
