@@ -12,8 +12,37 @@ const SITE_CONFIG = {
 
     // Número de WhatsApp Business en formato internacional, solo dígitos (ej. '18095406229').
     // Mientras esté vacío, el botón flotante de WhatsApp no se muestra.
-    WHATSAPP_NUMBER: '18095434277'
+    WHATSAPP_NUMBER: '18095434277',
+
+    // ID de medición de Google Analytics 4 (formato 'G-XXXXXXXXXX').
+    // Mientras esté vacío no se carga ninguna analítica.
+    GA4_ID: ''
 };
+
+// Google Analytics 4: se carga después de la página para no afectar la velocidad
+window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+if (SITE_CONFIG.GA4_ID) {
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', SITE_CONFIG.GA4_ID, { anonymize_ip: true });
+    window.addEventListener('load', () => {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + SITE_CONFIG.GA4_ID;
+        document.head.appendChild(s);
+    });
+    // Clics de contacto: WhatsApp, teléfono y correo
+    document.addEventListener('click', (ev) => {
+        const a = ev.target.closest && ev.target.closest('a[href]');
+        if (!a) return;
+        const href = a.getAttribute('href') || '';
+        const where = (a.closest('[class]') || a).className.toString().split(' ')[0] || 'link';
+        if (/wa\.me|whatsapp/i.test(href)) gtag('event', 'contact_whatsapp', { location: where, page_path: location.pathname });
+        else if (href.startsWith('tel:')) gtag('event', 'contact_phone', { location: where, page_path: location.pathname });
+        else if (href.startsWith('mailto:')) gtag('event', 'contact_email', { location: where, page_path: location.pathname });
+    }, { capture: true });
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     // Mapa: se carga solo cuando la persona lo pide (portada más rápida)
@@ -801,7 +830,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="bio-section-title">Ocupación Actual</div>
                     <p>Abogado Asociado del Departamento de Litigios de la firma.</p>
                     <div class="bio-section-title">Trayectoria Profesional</div>
-                    <p>Se integró a la firma en el año 2013, sirviendo en el Departamento de Litigios y asistiendo en derecho civil, penal y laboral. Cuenta con más de 14 años de práctica profesional. Previamente trabajó en el Grupo Financiero Banreservas (2006-2008) y ha brindado asesoría jurídica continua para Effie Business Corp., S.A. (Hermanos Antún Batlle) desde el 2010 hasta el presente.</p>
+                    <p>Se integró a la firma en el año 2013, sirviendo en el Departamento de Litigios y asistiendo en derecho civil, penal y laboral. Cuenta con más de 14 años de práctica profesional. Previamente trabajó en el sector financiero (2006-2008) y ha brindado asesoría jurídica continua para Effie Business Corp., S.A. (Hermanos Antún Batlle) desde el 2010 hasta el presente.</p>
                 `
             },
             en: {
@@ -821,7 +850,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="bio-section-title">Current Occupation</div>
                     <p>Associate Attorney in the Litigation Department.</p>
                     <div class="bio-section-title">Professional Path</div>
-                    <p>He joined the firm in 2013, working in the Litigation Department assisting clients in civil, criminal, and labor law. He has over 14 years of professional legal experience. Previously, he worked at Grupo Financiero Banreservas (2006-2008) and has served as a legal advisor for Effie Business Corp., S.A. (Hermanos Antún Batlle) since 2010.</p>
+                    <p>He joined the firm in 2013, working in the Litigation Department assisting clients in civil, criminal, and labor law. He has over 14 years of professional legal experience. Previously, he worked in the financial sector (2006-2008) and has served as a legal advisor for Effie Business Corp., S.A. (Hermanos Antún Batlle) since 2010.</p>
                 `
             }
         },
