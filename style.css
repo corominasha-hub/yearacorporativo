@@ -3263,3 +3263,13 @@ a.area-link, a.team-more { text-decoration: none; }
 .map-facade .map-btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; border: 0; background: #fff; color: var(--primary); font: inherit; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-md); }
 .map-facade .map-btn svg { color: var(--accent-text); }
 .map-facade .map-link { position: absolute; right: 12px; bottom: 10px; font-size: .8rem; font-weight: 600; color: var(--primary); text-decoration: none; }
+
+/* area-extra styles: secciones ampliadas de las áreas de práctica */
+.area-content h2 { color: var(--primary); font-size: 1.35rem; margin: 1.8em 0 0.7em; }
+.area-steps { margin: 0 0 1em 1.3em; }
+.area-steps li { margin-bottom: 0.6em; padding-left: 4px; }
+.area-steps strong { color: var(--primary); }
+.area-case { padding: 18px 22px; border-left: 3px solid var(--accent); background: var(--bg-light); border-radius: 0 8px 8px 0; }
+.area-laws li { margin-bottom: 0.6em; }
+.area-faq { margin-top: 12px; }
+.area-note { margin-top: 2em; font-size: 0.85rem; color: var(--text-muted); }
