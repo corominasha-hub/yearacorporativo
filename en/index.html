@@ -33,13 +33,12 @@
     <link rel="shortcut icon" href="/images/favicon.png" type="image/png">
     
     <!-- Fuentes (precarga para acelerar la primera carga) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap">
+    <link rel="preload" href="/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="/style.css?v=20261201d">
-    <link rel="preload" as="image" href="/images/hero-1.jpg">
+    <link rel="stylesheet" href="/style.css?v=20261204">
+    <link rel="preload" as="image" fetchpriority="high" href="/images/hero-1.jpg">
     
     <!-- JSON-LD Local Business Schema (SEO Recommendation #20) -->
     <script type="application/ld+json">
@@ -203,7 +202,7 @@
 
         <!-- Main Navbar -->
         <div class="container nav-container">
-            <a href="#inicio" class="logo" aria-label="Yeara Vidal - Inicio">
+            <a href="#inicio" class="logo">
                 <div class="logo-symbol">YV</div>
                 <div class="logo-text">
                     <span class="logo-name">Yeara Vidal</span>
@@ -227,6 +226,7 @@
             </button>
         </div>
     </header>
+    <main id="contenido">
 
     <!-- Hero Slider Section (Recommendation #2) -->
     <section class="hero-slider" id="inicio">
@@ -299,7 +299,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                             </div>
                             <div class="feature-text">
-                                <h4 data-translate="feat1_title">Legal Security</h4>
+                                <h3 data-translate="feat1_title">Legal Security</h3>
                                 <p data-translate="feat1_desc">Legal risk prevention and management.</p>
                             </div>
                         </div>
@@ -308,7 +308,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                             </div>
                             <div class="feature-text">
-                                <h4 data-translate="feat2_title">Agile Service</h4>
+                                <h3 data-translate="feat2_title">Agile Service</h3>
                                 <p data-translate="feat2_desc">Fast and personalized answers.</p>
                             </div>
                         </div>
@@ -361,7 +361,7 @@
                             <p data-translate="area1_desc">Comprehensive advice in credit structures, corporate project financing, and national/international banking regulations.</p>
                         </div>
                         <a href="/en/practice-areas/banking-and-finance.html" class="area-link">
-                            <span data-translate="more_info">More Info</span>
+                            <span data-translate="more_info">More Info</span><span class="sr-only"> about Banking and Finance</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
                     </div>
@@ -382,7 +382,7 @@
                             <p data-translate="area2_desc">Incorporation of commercial companies, mergers &amp; acquisitions, shareholder agreements, and permanent corporate secretary services.</p>
                         </div>
                         <a href="/en/practice-areas/corporate-law.html" class="area-link">
-                            <span data-translate="more_info">More Info</span>
+                            <span data-translate="more_info">More Info</span><span class="sr-only"> about Corporate &amp; Business Law</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
                     </div>
@@ -405,7 +405,7 @@
                             <p data-translate="area3_desc">Strategic tax planning, taxpayer defense before the tax administration, and national corporate taxation.</p>
                         </div>
                         <a href="/en/practice-areas/tax-law.html" class="area-link">
-                            <span data-translate="more_info">More Info</span>
+                            <span data-translate="more_info">More Info</span><span class="sr-only"> about Tax Law</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
                     </div>
@@ -429,7 +429,7 @@
                             <p data-translate="area4_desc">Comprehensive advice in real estate sales, real estate trusts structure, and licenses/permits for tourism projects.</p>
                         </div>
                         <a href="/en/practice-areas/real-estate-and-tourism.html" class="area-link">
-                            <span data-translate="more_info">More Info</span>
+                            <span data-translate="more_info">More Info</span><span class="sr-only"> about Real Estate &amp; Tourism</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
                     </div>
@@ -452,7 +452,7 @@
                             <p data-translate="area5_desc">Representation in civil and commercial courts, resolution of shareholder disputes, and alternative commercial arbitration.</p>
                         </div>
                         <a href="/en/practice-areas/litigation-and-dispute-resolution.html" class="area-link">
-                            <span data-translate="more_info">More Info</span>
+                            <span data-translate="more_info">More Info</span><span class="sr-only"> about Litigation &amp; Dispute Resolution</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
                     </div>
@@ -472,7 +472,7 @@
                             <p data-translate="area6_desc">Guidance prior to entering the Dominican market, identifying the ideal corporate structure and managing risks.</p>
                         </div>
                         <a href="/en/practice-areas/business-planning.html" class="area-link">
-                            <span data-translate="more_info">More Info</span>
+                            <span data-translate="more_info">More Info</span><span class="sr-only"> about Business Planning</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
                     </div>
@@ -494,7 +494,7 @@
                             <p data-translate="area7_desc">Registration of trademarks, trade names, and patents. Defense against infringements and copyright management.</p>
                         </div>
                         <a href="/en/practice-areas/intellectual-property.html" class="area-link">
-                            <span data-translate="more_info">More Info</span>
+                            <span data-translate="more_info">More Info</span><span class="sr-only"> about Intellectual Property</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
                     </div>
@@ -514,7 +514,7 @@
                             <p data-translate="area8_desc">Obtaining sanitary registrations, environmental licenses, and regulatory corporate compliance.</p>
                         </div>
                         <a href="/en/practice-areas/regulatory-and-licensing.html" class="area-link">
-                            <span data-translate="more_info">More Info</span>
+                            <span data-translate="more_info">More Info</span><span class="sr-only"> about Regulations and Licenses</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
                     </div>
@@ -841,15 +841,15 @@
                         <h4 data-translate="info_member">Professional Memberships</h4>
                         <div class="logo-affiliations">
                             <a href="https://colegiodeabogados.org.do/" target="_blank" rel="noopener" title="Colegio de Abogados de la República Dominicana">
-                                <img src="/images/card_logo.png" alt="Colegio de Abogados (CARD)" loading="lazy" decoding="async" class="affiliation-logo">
+                                <img src="/images/card_logo.png" width="109" height="110" alt="Colegio de Abogados (CARD)" loading="lazy" decoding="async" class="affiliation-logo">
                             </a>
                             <a href="https://www.inta.org/" target="_blank" rel="noopener" title="International Trademark Association Member">
-                                <img src="/images/inta_logo.png" alt="International Trademark Association (INTA) Member" loading="lazy" decoding="async" class="affiliation-logo">
+                                <img src="/images/inta_logo.png" width="111" height="110" alt="International Trademark Association (INTA) Member" loading="lazy" decoding="async" class="affiliation-logo">
                             </a>
                         </div>
                     </div>
                     <div class="map-wrapper">
-                        <iframe title="Ubicación de Yeara Vidal en Google Maps" src="https://www.google.com/maps?q=Av.+Lope+de+Vega+esq.+Rafael+Augusto+S%C3%A1nchez,+Santo+Domingo&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                        <div class="map-facade" data-src="https://www.google.com/maps?q=18.4723497,-69.9309906&amp;z=17&amp;output=embed" data-title="Ubicación de Yeara Vidal en Google Maps"><button type="button" class="map-btn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Show the map</span></button><a class="map-link" href="https://maps.google.com/?cid=6382925759356491849" target="_blank" rel="noopener">View on Google Maps ↗</a></div>
                     </div>
                 </div>
             </div>
@@ -857,6 +857,8 @@
     </section>
 
     <!-- Footer -->
+    </main>
+
     <footer>
         <div class="container footer-grid">
             <div class="footer-about">
@@ -871,7 +873,7 @@
             </div>
 
             <div class="footer-links">
-                <h4 data-translate="footer_quick_links">Quick Links</h4>
+                <h3 data-translate="footer_quick_links">Quick Links</h3>
                 <ul>
                     <li><a href="#inicio" data-translate="nav_home">Home</a></li>
                     <li><a href="#nosotros" data-translate="nav_about">About Us</a></li>
@@ -883,7 +885,7 @@
             </div>
 
             <div class="footer-contact">
-                <h4 data-translate="footer_contact_title">Direct Contact</h4>
+                <h3 data-translate="footer_contact_title">Direct Contact</h3>
                 <div class="footer-contact-list">
                     <div class="footer-contact-item">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -998,7 +1000,7 @@
     </a>
 
     <!-- JavaScript logic -->
-    <script src="/recupera-i18n.js?v=20261201d"></script>
-    <script src="/app.js?v=20261201d"></script>
+    <script src="/recupera-i18n.js?v=20261204" defer></script>
+    <script src="/app.js?v=20261204" defer></script>
 </body>
 </html>

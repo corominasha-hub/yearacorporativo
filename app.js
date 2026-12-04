@@ -16,6 +16,18 @@ const SITE_CONFIG = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Mapa: se carga solo cuando la persona lo pide (portada más rápida)
+    document.querySelectorAll('.map-facade').forEach((box) => {
+        const btn = box.querySelector('.map-btn');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+            const f = document.createElement('iframe');
+            f.src = box.dataset.src; f.title = box.dataset.title;
+            f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.allowFullscreen = true;
+            box.innerHTML = ''; box.appendChild(f);
+        });
+    });
+
     
     // 1. Dynamic Copyright Year (Recommendation #15)
     const currentYearEl = document.getElementById('current-year');
