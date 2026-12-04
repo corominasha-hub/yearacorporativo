@@ -7,7 +7,7 @@ const SITE_CONFIG = {
     // ID del formulario de Formspree (formspree.io → New Form → copiar el ID, ej. 'xoqpznpk').
     // Mientras esté vacío, el formulario abre el correo del visitante con el mensaje
     // ya redactado y dirigido a CONTACT_EMAIL, así ninguna consulta se pierde.
-    FORMSPREE_ID: '',
+    FORMSPREE_ID: 'xbgyrwab',
     CONTACT_EMAIL: 'ingrid@yearacorporativo.com',
 
     // Número de WhatsApp Business en formato internacional, solo dígitos (ej. '18095406229').
